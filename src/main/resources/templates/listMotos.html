@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Listado de Motocicletas</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 30px;
+            backdrop-filter: blur(10px);
+        }
+        header img {
+            height: 50px;
+        }
+        header h1 {
+            color: #ffd700;
+            margin: 0;
+            font-size: 28px;
+        }
+        .container {
+            padding: 30px;
+        }
+        a.add-btn {
+            display: inline-block;
+            margin-bottom: 20px;
+            padding: 10px 15px;
+            background: #ffd700;
+            color: #000;
+            font-weight: bold;
+            border-radius: 8px;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+        a.add-btn:hover {
+            background: #ffae00;
+        }
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        }
+        th, td {
+            padding: 12px;
+            text-align: center;
+        }
+        th {
+            background-color: rgba(255, 215, 0, 0.8);
+            color: #000;
+        }
+        tr:nth-child(even) {
+            background-color: rgba(255, 255, 255, 0.05);
+        }
+        a.action-link {
+            margin: 0 5px;
+            text-decoration: none;
+            color: #ffd700;
+            font-weight: bold;
+        }
+        a.action-link:hover {
+            text-decoration: underline;
+            color: #ffae00;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <!-- Logo en la esquina superior izquierda -->
+        <img src="/imagenes/logo.jpg" alt="Logo"/>
+        <h1>Motocicletas</h1>
+    </header>
+
+    <div class="container">
+        <a th:href="@{/motocicletas/nueva}" class="add-btn">➕ Agregar nueva moto</a>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Marca</th>
+                <th>Modelo</th>
+                <th>Año</th>
+                <th>Precio</th>
+                <th>Categoría</th>
+                <th>Imagen</th>
+                <th>Acciones</th>
+            </tr>
+            <tr th:each="moto : ${motocicletas}">
+                <td th:text="${moto.id}"></td>
+                <td th:text="${moto.marca}"></td>
+                <td th:text="${moto.modelo}"></td>
+                <td th:text="${moto.anio}"></td>
+                <td th:text="${moto.precio}"></td>
+                <td th:text="${moto.categoria != null ? moto.categoria.nombre : 'Sin categoría'}"></td>
+                <!-- Columna de imagen -->
+                <td>
+                    <img th:src="@{'/imagenes/' + ${moto.imagen}}" alt="Imagen moto" width="100"/>
+                </td>
+                <td>
+                    <a th:href="@{/motocicletas/editar/{id}(id=${moto.id})}" class="action-link">✏️ Editar</a> |
+                    <a th:href="@{/motocicletas/eliminar/{id}(id=${moto.id})}" class="action-link">🗑️ Eliminar</a>
+                </td>
+            </tr>
+        </table>
+    </div>
+</body>
+</html>
