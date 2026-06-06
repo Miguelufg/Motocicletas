@@ -47,6 +47,8 @@ public class MotocicletaController {
 	    public String editarMoto(@PathVariable Long id, Model model) {
 	        model.addAttribute("moto", service.obtener(id));
 	        model.addAttribute("categorias", categoriaService.listar());
+	        
+	        
 	        return "formMoto";
 	    }
 
